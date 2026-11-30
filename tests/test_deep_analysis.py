@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import os
+import sys
 import textwrap
 from pathlib import Path
+
+import pytest
 
 from deep_analysis import parse_source
 
@@ -266,6 +269,8 @@ class TestRadonParity:
         p = parse_source(".py", "Python", src)
         assert p.functions_detail[0].complexity == 2   # base + async for
 
+    @pytest.mark.skipif(sys.version_info < (3, 10),
+                        reason="match statements need Python 3.10+ to parse")
     def test_match_cases_exclude_wildcard(self):
         src = textwrap.dedent("""\
             def f(x):
