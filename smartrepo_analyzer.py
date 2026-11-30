@@ -623,7 +623,7 @@ class CodeAnalyzer:
         found = [n for n in names if (self.project_path / n).exists()]
         src_main = self.project_path / "src" / "main.py"
         if src_main.exists():
-            found.append(str(src_main.relative_to(self.project_path)))
+            found.append(src_main.relative_to(self.project_path).as_posix())
         return found
 
     # -------------------------------------------------------- file analysis
@@ -661,7 +661,7 @@ class CodeAnalyzer:
             summary = self._generate_file_summary(file_path, language, functions, classes)
 
             return FileInfo(
-                path=str(file_path.relative_to(self.project_path)),
+                path=file_path.relative_to(self.project_path).as_posix(),
                 language=language,
                 size=stat.st_size,
                 lines=lines,
@@ -1342,7 +1342,7 @@ This is a **{s.type}** project ({s.framework or 'no dominant framework'}) with \
             src = self._src(f.path)
             if src.exists():
                 summaries_dir.mkdir(exist_ok=True)
-                safe = str(f.path).replace(os.sep, "__")
+                safe = f.path.replace("/", "__")
                 (summaries_dir / f"summary_{safe}.txt").write_text(
                     summarize_file(src), encoding="utf-8"
                 )
