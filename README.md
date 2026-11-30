@@ -6,10 +6,9 @@
 **أداة ذكية لتحليل الأكواد وتوليد التوثيق**
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-78%20passing-brightgreen)](https://github.com/ALSRKAL/smartrepo-analyzer/actions)
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](https://github.com/ALSRKAL/smartrepo-analyzer/actions)
+[![CI](https://github.com/ALSRKAL/smartrepo-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/ALSRKAL/smartrepo-analyzer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-12.0.1-purple)](#-changelog--سجل-التغييرات)
+[![Version](https://img.shields.io/badge/version-12.0.1-purple)](CHANGELOG.md)
 
 Analyze any codebase → get **health scores**, **architecture diagrams**, **security reports**, and **AI-ready documentation** in seconds.
 حلّل أي مشروع برمجي واحصل على **درجات صحة**، **مخططات معمارية**، **تقارير أمنية**، و**توثيق جاهز للذكاء الاصطناعي** خلال ثوانٍ.
@@ -259,7 +258,7 @@ smartrepo-analyzer/
 ├── tool_runner.py             # Batched subprocess helpers
 ├── *_support.py               # Analysis modules (12 modules)
 ├── gui/                       # Desktop application (Tkinter)
-├── tests/                     # Pytest suite (78+ tests)
+├── tests/                     # Pytest suite
 └── .github/workflows/ci.yml   # Multi-platform CI
 ```
 
