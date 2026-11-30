@@ -19,6 +19,9 @@ jobs:
         exclude:
           - os: macos-latest
             python-version: "3.9"
+          # setup-python has no 3.9 build for Ubuntu 26.04, today's ubuntu-latest.
+          - os: ubuntu-latest
+            python-version: "3.9"
 
     steps:
       - uses: actions/checkout@v4
