@@ -16,7 +16,8 @@ SCRIPT = REPO_ROOT / "smartrepo_analyzer.py"
 def run_cli(*args, cwd=None):
     return subprocess.run(
         [sys.executable, str(SCRIPT), *args],
-        capture_output=True, text=True, timeout=180, cwd=cwd or str(REPO_ROOT),
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=180, cwd=cwd or str(REPO_ROOT),
     )
 
 

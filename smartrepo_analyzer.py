@@ -1985,7 +1985,24 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _use_utf8_output() -> None:
+    """Make stdout/stderr UTF-8 on Windows.
+
+    Windows pipes and legacy consoles default to the ANSI code page (cp1252),
+    which cannot encode the emoji and Arabic text the CLI prints, so the first
+    status line raised UnicodeEncodeError and the command exited with 1.
+    """
+    if sys.platform != "win32":
+        return
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv: Optional[List[str]] = None) -> int:
+    _use_utf8_output()
     parser = build_parser()
     args = parser.parse_args(argv)
 
